@@ -63,12 +63,20 @@ export default function Upload() {
     setBusy(true); setErr('')
     localStorage.setItem('gala-name', name)
     const mark = (id: string, state: Item['state']) => setItems(p => p.map(i => (i.id === id ? { ...i, state } : i)))
+    let failedCount = 0
     for (const it of items.filter(i => i.state !== 'done')) {
       mark(it.id, 'uploading')
-      try { await send(await shrink(it.file), name.trim().slice(0, 40)); mark(it.id, 'done') }
-          catch (e: any) { mark(it.id, 'error'); setErr('Upload failed: ' + (e?.message || JSON.stringify(e))) }
+      try {
+        await send(await shrink(it.file), name.trim().slice(0, 40))
+        mark(it.id, 'done')
+      } catch (e: any) {
+        failedCount++
+        mark(it.id, 'error')
+        setErr('Upload failed: ' + (e?.message || JSON.stringify(e)))
+      }
+    }
     setBusy(false)
-    setItems(cur => { if (cur.every(i => i.state === 'done')) setFinished(true); return cur })
+    if (failedCount === 0) setFinished(true)
   }
 
   const reset = () => { items.forEach(i => URL.revokeObjectURL(i.preview)); setItems([]); setFinished(false); setErr('') }
