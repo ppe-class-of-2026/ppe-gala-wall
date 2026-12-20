@@ -1,10 +1,12 @@
+// Token names kept from v1: "gold" is now white, "wine" a deep red, "flame" the bright red accent.
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: { extend: {
-    colors: { ink: '#111111', gold: '#D8BC87', ivory: '#F5F1E8', wine: '#641E2B' },
+    colors: { ink: '#120403', gold: '#FFFFFF', ivory: '#FFFFFF', wine: '#8E1B12', flame: '#C42B1C' },
     fontFamily: {
-      display: ['"Playfair Display"', '"Noto Serif Thai"', 'Georgia', 'serif'],
-      sans: ['Inter', '"Noto Sans Thai"', 'system-ui', 'sans-serif'],
+      display: ['Alta', 'Italiana', 'Georgia', 'serif'],
+      sans: ['Prompt', '"IBM Plex Sans Thai"', 'system-ui', 'sans-serif'],
+      script: ['"Pinyon Script"', 'cursive'],
     },
   } },
   plugins: [],

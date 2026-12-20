@@ -1,0 +1,2 @@
+Put your licensed Alta font file here and name it alta.otf (a .ttf renamed to .otf also works).
+Optional background video: put it at public/bg.mp4 (H.264, 1280x720, 10-20 s loop, no audio, under 25 MB).

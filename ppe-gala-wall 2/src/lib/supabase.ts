@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
 
-export type Photo = { id: string; image_url: string; storage_path: string; guest_name: string | null; uploaded_at: string; status: 'pending' | 'approved' | 'rejected'; file_size: number }
+export type Photo = { id: string; image_url: string; storage_path: string; guest_name: string | null; social: string | null; caption: string | null; uploaded_at: string; status: 'pending' | 'approved' | 'rejected'; file_size: number }
 export type Settings = { event_status: 'active' | 'paused'; display_mode: 'slideshow' | 'mosaic' | 'auto'; slideshow_interval: number; approval_mode: 'auto' | 'manual'; upload_open: boolean; show_qr: boolean }
 export const defaultSettings: Settings = { event_status: 'active', display_mode: 'auto', slideshow_interval: 7, approval_mode: 'auto', upload_open: true, show_qr: false }
 export const uploadUrl = () => `${(import.meta.env.VITE_SITE_URL || location.origin + import.meta.env.BASE_URL).replace(/\/$/, '')}/upload`
