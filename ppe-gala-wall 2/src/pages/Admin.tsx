@@ -22,7 +22,7 @@ function Login() {
   const go = async (e: React.FormEvent) => {
     e.preventDefault()
     const { error } = await supabase.auth.signInWithPassword({ email, password: pw })
-    if (error) setErr('Email or password is incorrect.')
+    if (error) setErr(error.message)
   }
   const cls = 'w-full bg-transparent border-b border-gold/40 py-3 outline-none focus:border-gold'
   return (
