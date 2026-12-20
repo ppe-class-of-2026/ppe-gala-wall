@@ -1,0 +1,8 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html, body, #root { height: 100%; }
+body { background: #111111; color: #F5F1E8; font-family: Inter, 'Noto Sans Thai', sans-serif; -webkit-font-smoothing: antialiased; }
+.btn-gold { background: #D8BC87; color: #111111; letter-spacing: .18em; font-weight: 500; }
+.btn-gold:disabled { opacity: .4; }
+.btn-line { border: 1px solid rgba(216,188,135,.45); color: #D8BC87; letter-spacing: .15em; }
+:focus-visible { outline: 2px solid #D8BC87; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
