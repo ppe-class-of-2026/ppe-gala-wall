@@ -66,7 +66,7 @@ export default function Upload() {
     for (const it of items.filter(i => i.state !== 'done')) {
       mark(it.id, 'uploading')
       try { await send(await shrink(it.file), name.trim().slice(0, 40)); mark(it.id, 'done') }
-      catch (e: any) { mark(it.id, 'error'); setErr('Upload failed: ' + (e?.message || JSON.stringify(e))) }
+          catch (e: any) { mark(it.id, 'error'); setErr('Upload failed: ' + (e?.message || JSON.stringify(e))) }
     setBusy(false)
     setItems(cur => { if (cur.every(i => i.state === 'done')) setFinished(true); return cur })
   }
