@@ -1,0 +1,10 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html, body, #root { height: 100%; }
+body { background: radial-gradient(120% 80% at 30% 0%, #5a0f0a 0%, #120403 62%) fixed; color: #fff; font-family: Prompt, 'IBM Plex Sans Thai', sans-serif; -webkit-font-smoothing: antialiased; }
+.btn-gold { background: #C42B1C; color: #fff; letter-spacing: .16em; font-weight: 500; border-radius: 9999px; }
+.btn-gold:disabled { opacity: .45; }
+.btn-line { border: 1px solid rgba(255,255,255,.5); color: #fff; letter-spacing: .14em; border-radius: 9999px; }
+.smoke { background: radial-gradient(60% 50% at 30% 30%, #c4301f 0, transparent 70%), radial-gradient(50% 60% at 75% 60%, #8f1a10 0, transparent 70%), radial-gradient(70% 60% at 50% 100%, #2a0502 0, transparent 80%), #140403; background-size: 140% 140%, 150% 150%, 100% 100%, auto; animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { 0% { background-position: 0% 0%, 100% 100%, 0 0, 0 0; } 100% { background-position: 100% 60%, 0% 20%, 0 0, 0 0; } }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
