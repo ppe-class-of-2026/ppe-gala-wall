@@ -1,10 +1,25 @@
+import { useEffect, useRef } from 'react'
+
 export function Backdrop({ video = false }: { video?: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    v.muted = true
+    const play = () => { if (v.paused) v.play().catch(() => {}) }
+    play()
+    const t = setInterval(play, 2000) // resume if the browser paused it
+    const ev = ['pointerdown', 'click', 'keydown', 'touchstart']
+    ev.forEach(e => addEventListener(e, play))
+    v.addEventListener('pause', play)
+    return () => { clearInterval(t); ev.forEach(e => removeEventListener(e, play)); v.removeEventListener('pause', play) }
+  }, [video])
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-ink" aria-hidden>
       <div className="smoke absolute inset-0" />
       {video && (
-        <video className="absolute inset-0 w-full h-full object-cover" src={`${import.meta.env.BASE_URL}bg.mp4`}
-          autoPlay muted loop playsInline preload="auto"
+        <video ref={ref} className="absolute inset-0 w-full h-full object-cover" src={`${import.meta.env.BASE_URL}bg.mp4`}
+          autoPlay muted loop playsInline disablePictureInPicture preload="auto"
           onError={e => ((e.currentTarget as HTMLVideoElement).style.display = 'none')} />
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/60" />
