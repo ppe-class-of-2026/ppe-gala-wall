@@ -188,9 +188,9 @@ export default function Wall() {
       <Crest className="absolute top-[2vw] inset-x-0 text-center text-[1.5vw]" />
       <div title={connected ? 'Live' : 'Reconnecting'} className={`absolute top-[2vw] right-[2.5vw] w-2 h-2 rounded-full ${connected ? 'bg-white/60' : 'bg-flame animate-pulse'}`} />
       {s.show_qr && (
-        <div className="absolute bottom-[2vw] left-[2.5vw] bg-white p-3 rounded-2xl flex items-center gap-3">
-          <QRCodeSVG value={uploadUrl()} size={110} bgColor="#FFFFFF" fgColor="#120403" />
-          <p className="font-sans text-ink text-sm w-24 leading-snug">Scan to share your photos</p>
+        <div className="absolute bottom-[2.2vw] right-[2.5vw] bg-white rounded-[1.2vw] p-[.9vw] flex flex-col items-center gap-[.5vw] shadow-2xl">
+          <QRCodeSVG value={uploadUrl()} size={256} bgColor="#FFFFFF" fgColor="#120403" style={{ width: '9vw', height: '9vw' }} />
+          <p className="font-sans font-medium text-ink text-[.95vw] tracking-[.18em]">SCAN TO SHARE</p>
         </div>
       )}
     </div>
